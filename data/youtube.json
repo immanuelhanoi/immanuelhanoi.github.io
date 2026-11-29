@@ -11,6 +11,70 @@
   },
   "videos": [
     {
+      "id": "yt-Dx2lz1PtLm8",
+      "type": "su-diep",
+      "title": "Lời Đức Chúa Trời đã đến với tôi (Giê 33;1-9)",
+      "date": "2026-11-29",
+      "video": "https://www.youtube.com/watch?v=Dx2lz1PtLm8",
+      "source": "youtube",
+      "channel": "@minhphuongnguyen6368",
+      "publishedAt": "2026-11-29T09:42:23.000Z",
+      "raw": {
+        "title": "20261129 Lời Đức Chúa Trời đã đến với tôi (Giê 33;1-9)",
+        "description": "Lời Đức Chúa Trời đã đến với tôi (Giê 33;1-9)",
+        "at": "2026-11-29T09:42:23.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@minhphuongnguyen6368"
+      }
+    },
+    {
+      "id": "yt-74uTveU5Do4",
+      "type": "chua-nhat",
+      "title": "Tính duy nhất của Chúa Jesus Christ",
+      "service": "Lễ 1",
+      "date": "2026-11-29",
+      "video": "https://www.youtube.com/watch?v=74uTveU5Do4",
+      "scripture": "Công vụ 3:6",
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-11-29T08:31:14.000Z",
+      "raw": {
+        "title": "20261129 Lễ 1 Tính duy nhất của Chúa Jesus Christ (Công 3;6 10, 4;12)",
+        "description": "Tính duy nhất của Chúa Jesus Christ (Công 3;6 10, 4;12)",
+        "at": "2026-11-29T08:31:14.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
+      "id": "yt-eiVOqibkJTI",
+      "type": "chua-nhat",
+      "title": "Người đi theo dòng chảy phúc âm",
+      "service": "Lễ 2",
+      "date": "2026-11-29",
+      "video": "https://www.youtube.com/watch?v=eiVOqibkJTI",
+      "scripture": "Ma-thi-ơ 24:1-14",
+      "topics": [
+        "Truyền giáo"
+      ],
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-11-29T08:39:49.000Z",
+      "raw": {
+        "title": "20261129 Lễ 2 Người đi theo dòng chảy phúc âm (Mat 24;1-14)",
+        "description": "Người đi theo dòng chảy phúc âm (Mat 24;1-14)",
+        "at": "2026-11-29T08:39:49.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
       "id": "yt-YZF63Cjad1k",
       "type": "su-diep",
       "title": "Ứng đáp thật trong kinh thánh là gì",
@@ -15160,5 +15224,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-27T23:59:46.363Z"
+  "updatedAt": "2026-11-29T09:56:39.203Z"
 }
