@@ -11,6 +11,28 @@
   },
   "videos": [
     {
+      "id": "yt-FIZqrEUdA4A",
+      "type": "giua-tuan",
+      "title": "người nhận được sự kêu gọi",
+      "service": "Thứ 4",
+      "date": "2026-12-02",
+      "video": "https://www.youtube.com/watch?v=FIZqrEUdA4A",
+      "scripture": "Mác 3:10-15",
+      "summary": "[Thứ 4] người nhận được sự kêu gọi (Mác 3;10-15)",
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-02T15:54:38.000Z",
+      "raw": {
+        "title": "20261202 [Thứ 4] người nhận được sự kêu gọi (Mác 3;10-15)",
+        "description": "[Thứ 4] người nhận được sự kêu gọi (Mác 3;10-15)",
+        "at": "2026-12-02T15:54:38.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
       "id": "yt-Dx2lz1PtLm8",
       "type": "su-diep",
       "title": "Lời Đức Chúa Trời đã đến với tôi (Giê 33;1-9)",
@@ -15224,5 +15246,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-29T09:56:39.203Z"
+  "updatedAt": "2026-12-03T01:09:30.962Z"
 }
