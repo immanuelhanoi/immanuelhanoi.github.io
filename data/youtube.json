@@ -11,6 +11,26 @@
   },
   "videos": [
     {
+      "id": "yt-8ZcqU_R1BQY",
+      "type": "su-diep",
+      "title": "Tháp canh hoàn thành một năm",
+      "date": "2026-12-06",
+      "video": "https://www.youtube.com/watch?v=8ZcqU_R1BQY",
+      "scripture": "Ca thương 4:1-5",
+      "source": "youtube",
+      "channel": "@minhphuongnguyen6368",
+      "publishedAt": "2026-12-06T10:17:57.000Z",
+      "raw": {
+        "title": "20261206 Tháp canh hoàn thành một năm (Ca thương 4;1-5)",
+        "description": "Tháp canh hoàn thành một năm (Ca thương 4;1-5)",
+        "at": "2026-12-06T10:17:57.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@minhphuongnguyen6368"
+      }
+    },
+    {
       "id": "yt-NQeGHV7UGGU",
       "type": "chua-nhat",
       "title": "Người truyền đạo nhìn bằng con mắt đời đời",
@@ -15291,5 +15311,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-06T09:57:28.320Z"
+  "updatedAt": "2026-12-06T11:35:26.194Z"
 }
