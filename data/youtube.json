@@ -11,6 +11,51 @@
   },
   "videos": [
     {
+      "id": "yt-NQeGHV7UGGU",
+      "type": "chua-nhat",
+      "title": "Người truyền đạo nhìn bằng con mắt đời đời",
+      "service": "Lễ 1",
+      "date": "2026-12-06",
+      "video": "https://www.youtube.com/watch?v=NQeGHV7UGGU",
+      "scripture": "Rô-ma 16:25-27",
+      "topics": [
+        "Truyền giáo"
+      ],
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-06T08:34:27.000Z",
+      "raw": {
+        "title": "20261206 Lễ 1 Người truyền đạo nhìn bằng con mắt đời đời (Rôm 16;25-27)",
+        "description": "Người truyền đạo nhìn bằng con mắt đời đời (Rôm 16;25-27)",
+        "at": "2026-12-06T08:34:27.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
+      "id": "yt-AE6VZwwhNHc",
+      "type": "chua-nhat",
+      "title": "Hãy tỉnh thức chuẩn bị ngày Chúa đến",
+      "service": "Lễ 2",
+      "date": "2026-12-06",
+      "video": "https://www.youtube.com/watch?v=AE6VZwwhNHc",
+      "scripture": "Ma-thi-ơ 25:1-13",
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-06T08:41:16.000Z",
+      "raw": {
+        "title": "20261206 Lễ 2 Hãy tỉnh thức chuẩn bị ngày Chúa đến (Mat 25;1-13)",
+        "description": "Hãy tỉnh thức chuẩn bị ngày Chúa đến (Mat 25;1-13)",
+        "at": "2026-12-06T08:41:16.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
       "id": "yt-FIZqrEUdA4A",
       "type": "giua-tuan",
       "title": "người nhận được sự kêu gọi",
@@ -15246,5 +15291,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T00:03:33.418Z"
+  "updatedAt": "2026-12-06T09:57:28.320Z"
 }
