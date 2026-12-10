@@ -11,6 +11,30 @@
   },
   "videos": [
     {
+      "id": "yt-Avsb-chXC-g",
+      "type": "giua-tuan",
+      "title": "Truyền đạo là gì",
+      "service": "Thứ 4",
+      "date": "2026-12-09",
+      "video": "https://www.youtube.com/watch?v=Avsb-chXC-g",
+      "scripture": "Ma-thi-ơ 16:13-20",
+      "topics": [
+        "Truyền giáo"
+      ],
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-09T16:15:50.000Z",
+      "raw": {
+        "title": "20261209 [Thứ 4] Truyền đạo là gì (Mat 16;13-20)",
+        "description": "Truyền đạo là gì (Mat 16;13-20)",
+        "at": "2026-12-09T16:15:50.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
       "id": "yt-8ZcqU_R1BQY",
       "type": "su-diep",
       "title": "Tháp canh hoàn thành một năm",
@@ -15311,5 +15335,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-06T11:35:26.194Z"
+  "updatedAt": "2026-12-10T00:21:01.271Z"
 }
