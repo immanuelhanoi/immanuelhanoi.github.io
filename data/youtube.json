@@ -11,6 +11,72 @@
   },
   "videos": [
     {
+      "id": "yt-1WUaG20TqrM",
+      "type": "su-diep",
+      "title": "Tháp canh đã Ê sai truyền đạt",
+      "date": "2026-12-13",
+      "video": "https://www.youtube.com/watch?v=1WUaG20TqrM",
+      "scripture": "Ê-sai 6:1-13",
+      "summary": "Tháp canh Ê sai đã truyền đạt (Ê sai 6;1-13)",
+      "source": "youtube",
+      "channel": "@minhphuongnguyen6368",
+      "publishedAt": "2026-12-13T09:52:58.000Z",
+      "raw": {
+        "title": "20261213 Tháp canh đã Ê sai truyền đạt (Ê sai 6;1-13)",
+        "description": "Tháp canh Ê sai đã truyền đạt (Ê sai 6;1-13)",
+        "at": "2026-12-13T09:52:58.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@minhphuongnguyen6368"
+      }
+    },
+    {
+      "id": "yt-CbyCU9xe-7Y",
+      "type": "chua-nhat",
+      "title": "Nhìn môn đồ bằng mắt đời đời",
+      "service": "Lễ 1",
+      "date": "2026-12-13",
+      "video": "https://www.youtube.com/watch?v=CbyCU9xe-7Y",
+      "scripture": "Rô-ma 16:25-27",
+      "topics": [
+        "Môn đồ"
+      ],
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-13T10:06:39.000Z",
+      "raw": {
+        "title": "20261213 Lễ 1 Nhìn môn đồ bằng mắt đời đời (Rôm 16;25-27)",
+        "description": "Nhìn môn đồ bằng mắt đời đời (Rôm 16;25-27)",
+        "at": "2026-12-13T10:06:39.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
+      "id": "yt-WvR46muwZZA",
+      "type": "chua-nhat",
+      "title": "Hãy trung tín với điều được giao",
+      "service": "Lễ 2",
+      "date": "2026-12-13",
+      "video": "https://www.youtube.com/watch?v=WvR46muwZZA",
+      "scripture": "Ma-thi-ơ 25:14-30",
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-13T08:17:00.000Z",
+      "raw": {
+        "title": "20261213 Lễ 2 Hãy trung tín với điều được giao (Mat 25;14-30)",
+        "description": "Hãy trung tín với điều được giao (Mat 25;14-30)",
+        "at": "2026-12-13T08:17:00.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
       "id": "yt-Avsb-chXC-g",
       "type": "giua-tuan",
       "title": "Truyền đạo là gì",
@@ -15335,5 +15401,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-12T00:11:20.495Z"
+  "updatedAt": "2026-12-13T10:33:21.517Z"
 }
