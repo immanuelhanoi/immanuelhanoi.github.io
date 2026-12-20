@@ -11,6 +11,27 @@
   },
   "videos": [
     {
+      "id": "yt-Zv0Rj_4nTi0",
+      "type": "chua-nhat",
+      "title": "Ngày đứng trước ngôi Đấng Christ",
+      "service": "Lễ 1",
+      "date": "2026-12-20",
+      "video": "https://www.youtube.com/watch?v=Zv0Rj_4nTi0",
+      "scripture": "Ma-thi-ơ 25:31-46",
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-20T09:13:29.000Z",
+      "raw": {
+        "title": "20261220 Lễ 1 Ngày đứng trước ngôi Đấng Christ (Mat 25;31-46)",
+        "description": "Ngày đứng trước ngôi Đấng Christ (Mat 25;31-46)",
+        "at": "2026-12-20T09:13:29.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
       "id": "yt-1WUaG20TqrM",
       "type": "su-diep",
       "title": "Tháp canh đã Ê sai truyền đạt",
@@ -15401,5 +15422,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-19T02:09:07.364Z"
+  "updatedAt": "2026-12-20T12:00:31.845Z"
 }
