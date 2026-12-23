@@ -842,6 +842,8 @@
         ${s.prayer ? `<div class="box"><h3>Cầu nguyện</h3><p>${esc(s.prayer)}</p></div>` : ''}
       </div>
 
+      ${sermonNotesPanel(s)}
+
       ${related.length ? `<section class="section"><div class="section-head"><h2>Cùng chủ đề</h2></div>${list(related)}</section>` : ''}
     `;
   }
@@ -1389,7 +1391,7 @@
       <h2 class="hub-title">Khác</h2>
       <div class="hub">
         <a class="hub-card" href="#/kinh-thanh/sach"><span>📖</span><strong>Đọc Kinh Thánh</strong><small>66 sách · Bản Truyền Thống 1926</small></a>
-        <a class="hub-card" href="#/so-tay"><span>✍️</span><strong>Sổ tay cảm nghĩ</strong><small>${notes.length ? `${notes.length} ghi chép` : 'Ghi lại điều Chúa dạy bạn'}</small></a>
+        <a class="hub-card" href="#/so-tay"><span>📓</span><strong>Sổ tay</strong><small>${notes.length ? `${notes.length} ghi chép` : 'Ghi chép riêng, Kinh Thánh, sứ điệp'}</small></a>
       </div>
       ${notes.length ? `<section class="section"><div class="section-head"><h2>Cảm nghĩ gần đây</h2><a href="#/so-tay">Tất cả →</a></div>
         <div class="list">${notes.slice(0, 3).map(noteCard).join('')}</div></section>` : ''}`;
@@ -1414,24 +1416,64 @@
       <div class="chapter-grid">${Array.from({ length: b.chapters }, (_, i) => `<a href="#/doc/${code}/${i + 1}">${i + 1}</a>`).join('')}</div>`;
   }
 
+  // Notes: kind 'free' (own notes), 'verse' (a Bible passage) or 'sermon' (a message). Older notes are verse notes.
+  const NOTE_COLORS = [
+    { id: 'vang', name: 'Vàng', hex: '#e9b949' }, { id: 'xanh', name: 'Xanh lá', hex: '#4fb477' },
+    { id: 'duong', name: 'Xanh dương', hex: '#4a9fd8' }, { id: 'hong', name: 'Hồng', hex: '#e2779f' },
+    { id: 'tim', name: 'Tím', hex: '#9b6bd3' }, { id: 'cam', name: 'Cam', hex: '#e8873a' },
+  ];
+  const noteKind = n => n.kind || (n.book ? 'verse' : n.sermon ? 'sermon' : 'free');
+  const colorHex = id => (NOTE_COLORS.find(c => c.id === id) || NOTE_COLORS[0]).hex;
+  const KIND = { free: { icon: '📝', name: 'Ghi chép riêng' }, verse: { icon: '📖', name: 'Kinh Thánh' }, sermon: { icon: '🎧', name: 'Sứ điệp' } };
+  const sermonById = id => DATA.sermons.find(s => s.id === id);
+  /** The line that says what a note is about */
+  function noteHeading(n) {
+    const k = noteKind(n);
+    if (k === 'verse') return noteRef(n);
+    if (k === 'sermon') { const s = sermonById(n.sermon); return (s && s.title) || n.sermonTitle || 'Sứ điệp'; }
+    return n.title || 'Ghi chép';
+  }
+  function saveNote(n) {
+    const now = new Date().toISOString();
+    const saved = { ...n, kind: noteKind(n), color: n.color || 'vang', created: n.created || now, updated: now };
+    return saveNotes([saved, ...getNotes().filter(x => x.id !== n.id)]) ? saved : null;
+  }
+  const newNoteId = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+
+  function colorPicker(name, current = 'vang') {
+    return `<div class="colors" role="radiogroup" aria-label="Màu đánh dấu">${NOTE_COLORS.map(c =>
+      `<label class="swatch" title="${c.name}"><input type="radio" name="${name}" value="${c.id}"${c.id === current ? ' checked' : ''}>
+        <span style="--c:${c.hex}"></span></label>`).join('')}</div>`;
+  }
+
   function noteCard(n) {
-    return `<a class="note-card" href="#/so-tay/${n.id}">
-      <span class="ref">📖 ${esc(noteRef(n))}</span>
+    const k = noteKind(n);
+    return `<a class="note-card" href="#/so-tay/${n.id}" style="--nc:${colorHex(n.color)}">
+      <span class="note-kind">${KIND[k].icon} ${esc(noteHeading(n))}</span>
       <span class="note-excerpt">${esc(n.note.slice(0, 140))}${n.note.length > 140 ? '…' : ''}</span>
-      <span class="meta">${fmtStamp(n.updated || n.created)}</span>
+      <span class="meta">${KIND[k].name} · ${fmtStamp(n.updated || n.created)}</span>
     </a>`;
   }
 
   function pageNotebook(params) {
     const q = params.get('q') || '';
-    const notes = getNotes().filter(n => !q || norm(n.note + ' ' + noteRef(n) + ' ' + n.text).includes(norm(q)));
+    const kind = params.get('loai') || '';
+    const color = params.get('mau') || '';
+    const all = getNotes();
+    const notes = all.filter(n => (!kind || noteKind(n) === kind) && (!color || (n.color || 'vang') === color) &&
+      (!q || norm([n.note, n.title, noteHeading(n), n.text].join(' ')).includes(norm(q))));
+    const url = extra => {
+      const p = { ...(q ? { q } : {}), ...(kind ? { loai: kind } : {}), ...(color ? { mau: color } : {}), ...extra };
+      Object.keys(p).forEach(k => !p[k] && delete p[k]);
+      return '#/so-tay' + (Object.keys(p).length ? '?' + new URLSearchParams(p) : '');
+    };
     setTimeout(() => {
       const f = document.getElementById('note-search');
-      f && f.addEventListener('submit', e => { e.preventDefault(); location.hash = '#/so-tay' + (f.q.value ? '?q=' + encodeURIComponent(f.q.value) : ''); });
+      f && f.addEventListener('submit', e => { e.preventDefault(); location.hash = url({ q: f.q.value }); });
       const ex = document.getElementById('export');
       ex && ex.addEventListener('click', () => {
         const blob = new Blob([JSON.stringify({ app: 'immanuel-hanoi', notes: getNotes() }, null, 2)], { type: 'application/json' });
-        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `so-tay-cam-nghi-${todayISO()}.json` });
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `so-tay-${todayISO()}.json` });
         a.click(); URL.revokeObjectURL(a.href);
       });
       const im = document.getElementById('import');
@@ -1447,13 +1489,22 @@
         } catch { alert('File không đúng định dạng sổ tay.'); }
       });
     });
+    const count = k => all.filter(n => noteKind(n) === k).length;
     return `
-      <p class="crumb"><a href="#/kinh-thanh">← Kinh Thánh</a></p>
-      <h1>✍️ Sổ tay cảm nghĩ</h1>
-      <p class="lead">Chọn một câu hoặc một đoạn khi đọc Kinh Thánh rồi bấm “Viết cảm nghĩ”. Ghi chép được lưu trên máy này.</p>
+      <div class="section-head"><h1>📓 Sổ tay</h1><a class="btn primary" href="#/so-tay/moi">➕ Ghi chép mới</a></div>
+      <p class="lead">Ghi chép riêng, cảm nghĩ về Kinh Thánh và ghi chép khi nghe sứ điệp — tất cả ở một nơi, lưu trên máy này.</p>
       <form id="note-search" class="feel"><input name="q" value="${esc(q)}" placeholder="Tìm trong sổ tay…" autocomplete="off"><button class="btn">Tìm</button></form>
+      <div class="chips scroll" style="margin-bottom:8px">
+        <a class="chip${!kind ? ' on' : ''}" href="${url({ loai: '' })}">Tất cả <span class="n">${all.length}</span></a>
+        ${Object.entries(KIND).map(([k, v]) => `<a class="chip${kind === k ? ' on' : ''}" href="${url({ loai: k })}">${v.icon} ${v.name} <span class="n">${count(k)}</span></a>`).join('')}
+      </div>
+      <div class="color-filter">
+        <a class="${!color ? 'on' : ''}" href="${url({ mau: '' })}">Mọi màu</a>
+        ${NOTE_COLORS.map(c => `<a class="dot${color === c.id ? ' on' : ''}" href="${url({ mau: c.id })}" title="${c.name}" style="--c:${c.hex}"></a>`).join('')}
+      </div>
       ${notes.length ? `<div class="list">${notes.map(noteCard).join('')}</div>`
-        : `<div class="box"><p>${q ? 'Không có ghi chép phù hợp.' : 'Sổ tay đang trống.'}</p><a class="btn primary" href="#/kinh-thanh/sach">📖 Mở Kinh Thánh</a></div>`}
+        : `<div class="box"><p>${all.length ? 'Không có ghi chép phù hợp.' : 'Sổ tay đang trống. Bắt đầu bằng một ghi chép riêng, hoặc chọn câu khi đọc Kinh Thánh, hoặc ghi chép ngay dưới video bài giảng.'}</p>
+           <div class="actions"><a class="btn primary" href="#/so-tay/moi">➕ Ghi chép mới</a><a class="btn" href="#/kinh-thanh/sach">📖 Kinh Thánh</a><a class="btn" href="#/bai-giang">🎧 Bài giảng</a></div></div>`}
       <div class="actions" style="margin-top:20px">
         <button id="export" class="btn">⬇ Lưu bản sao sổ tay</button>
         <label class="btn">⬆ Khôi phục từ bản sao<input id="import" type="file" accept="application/json,.json" hidden></label>
@@ -1461,17 +1512,25 @@
       <p class="hint">Mẹo: thỉnh thoảng bấm “Lưu bản sao” để giữ ghi chép khi đổi điện thoại hoặc cài lại app.</p>`;
   }
 
-  /** New note: #/so-tay/moi?b=JHN&c=3&v=16,17 ; existing note: #/so-tay/<id> (view, edit, share, delete) */
+  /**
+   * New free note: #/so-tay/moi · new verse note: #/so-tay/moi?b=JHN&c=3&v=16,17 · new sermon note: #/so-tay/moi?bai=<id>
+   * Existing note: #/so-tay/<id> (view, ?sua=1 to edit)
+   */
   function pageNote(id, params) {
     const isNew = id === 'moi';
-    const notes = getNotes();
     let n = isNew
-      ? { id: 'n' + Date.now().toString(36), book: params.get('b'), ch: +params.get('c'), verses: (params.get('v') || '').split(',').map(Number).filter(Boolean), note: '' }
-      : notes.find(x => x.id === id);
-    if (!n || !allBooks().some(b => b.code === n.book) || !n.verses.length) return notFound();
+      ? (params.get('b') ? { id: newNoteId(), kind: 'verse', book: params.get('b'), ch: +params.get('c'), verses: (params.get('v') || '').split(',').map(Number).filter(Boolean), note: '' }
+        : params.get('bai') ? { id: newNoteId(), kind: 'sermon', sermon: params.get('bai'), note: '' }
+          : { id: newNoteId(), kind: 'free', title: '', note: '' })
+      : getNotes().find(x => x.id === id);
+    if (!n) return notFound();
+    const k = noteKind(n);
+    if (k === 'verse' && (!allBooks().some(b => b.code === n.book) || !(n.verses || []).length)) return notFound();
+    const sermon = k === 'sermon' ? sermonById(n.sermon) : null;
     const editing = isNew || params.get('sua') === '1';
+    const back = isNew ? (k === 'verse' ? `#/doc/${n.book}/${n.ch}` : k === 'sermon' ? `#/bai/${encodeURIComponent(n.sermon)}` : '#/so-tay') : '#/so-tay';
     setTimeout(async () => {
-      if (!n.text) {
+      if (k === 'verse' && !n.text) {
         const book = await loadBook(n.book);
         const vs = (book && book.chapters[n.ch - 1]) || [];
         n.text = n.verses.map(v => vs[v - 1]).filter(Boolean).join(' ');
@@ -1482,10 +1541,9 @@
         e.preventDefault();
         const text = form.note.value.trim();
         if (!text) return form.note.focus();
-        const now = new Date().toISOString();
-        const saved = { ...n, note: text, created: n.created || now, updated: now };
-        const rest = getNotes().filter(x => x.id !== n.id);
-        if (!saveNotes([saved, ...rest])) return alert('Không lưu được (bộ nhớ trình duyệt bị tắt?).');
+        const saved = saveNote({ ...n, note: text, color: form.color.value, ...(k === 'free' ? { title: form.title.value.trim() } : {}),
+          ...(k === 'sermon' && sermon ? { sermonTitle: sermon.title } : {}) });
+        if (!saved) return alert('Không lưu được (bộ nhớ trình duyệt bị tắt?).');
         location.replace('#/so-tay/' + n.id);
       });
       const del = document.getElementById('note-del');
@@ -1496,38 +1554,75 @@
       });
       const share = document.getElementById('note-share');
       share && share.addEventListener('click', async () => {
-        const body = `“${n.text}” (${noteRef(n)})\n\n${n.note}`;
+        const body = k === 'verse' ? `“${n.text}” (${noteRef(n)})\n\n${n.note}` : `${noteHeading(n)}\n\n${n.note}`;
         try {
-          if (navigator.share) await navigator.share({ title: noteRef(n), text: body });
+          if (navigator.share) await navigator.share({ title: noteHeading(n), text: body });
           else { await navigator.clipboard.writeText(body); share.textContent = 'Đã sao chép'; }
         } catch { /* cancelled */ }
       });
       if (editing) { const ta = document.querySelector('#note-form textarea'); ta && ta.focus(); }
       wireTts('tts-note', () => [
-        { text: refSpeech(noteRef(n)) + '.' }, { text: n.text || '' },
-        { text: 'Cảm nghĩ.' }, ...n.note.split(/\n+/).filter(Boolean).map(t => ({ text: t })),
+        ...(k === 'verse' ? [{ text: refSpeech(noteRef(n)) + '.' }, { text: n.text || '' }, { text: 'Cảm nghĩ.' }] : [{ text: noteHeading(n) + '.' }]),
+        ...n.note.split(/\n+/).filter(Boolean).map(t => ({ text: t })),
       ]);
     });
+    const header = k === 'verse'
+      ? `<blockquote class="scripture"><span id="note-passage">${esc(n.text || '')}</span><cite>${esc(noteRef(n))}</cite></blockquote>`
+      : k === 'sermon'
+        ? `<a class="note-about" href="#/bai/${encodeURIComponent(n.sermon)}">🎧 <span><small>Ghi chép sứ điệp</small><strong>${esc(noteHeading(n))}</strong>${sermon && sermon.scripture ? `<span class="ref">${esc(sermon.scripture)}</span>` : ''}</span></a>`
+        : '';
+    const placeholder = { verse: 'Câu Kinh Thánh này nói gì với bạn hôm nay? Bạn muốn đáp lại Chúa thế nào?',
+      sermon: 'Ý chính của sứ điệp, câu Kinh Thánh, điều Chúa nhắc bạn, điều bạn muốn áp dụng…', free: 'Viết bất cứ điều gì: lời cầu nguyện, điều biết ơn, ghi nhớ…' }[k];
     return `
-      <p class="crumb"><a href="${isNew ? `#/doc/${n.book}/${n.ch}` : '#/so-tay'}">← ${isNew ? 'Về chương' : 'Sổ tay'}</a></p>
-      <blockquote class="scripture"><span id="note-passage">${esc(n.text || '')}</span><cite>${esc(noteRef(n))}</cite></blockquote>
+      <p class="crumb"><a href="${back}">← ${isNew && k !== 'free' ? 'Quay lại' : 'Sổ tay'}</a></p>
+      ${header}
       ${editing ? `
-        <form id="note-form" class="form">
-          <label>✍️ Cảm nghĩ của bạn
-            <textarea name="note" rows="8" placeholder="Câu Kinh Thánh này nói gì với bạn hôm nay? Bạn muốn đáp lại Chúa thế nào?">${esc(n.note)}</textarea>
+        <form id="note-form" class="form note-form">
+          ${k === 'free' ? `<label>Tiêu đề <input name="title" value="${esc(n.title || '')}" placeholder="vd: Lời cầu nguyện tuần này"></label>` : ''}
+          <label>${k === 'verse' ? '✍️ Cảm nghĩ của bạn' : '✍️ Ghi chép'}
+            <textarea name="note" rows="9" placeholder="${placeholder}">${esc(n.note)}</textarea>
           </label>
+          <label>Màu đánh dấu ${colorPicker('color', n.color || 'vang')}</label>
           <button class="btn primary big">💾 Lưu vào sổ tay</button>
         </form>` : `
-        <div class="box note-body"><p>${esc(n.note).replace(/\n/g, '<br>')}</p><span class="meta">Viết ngày ${fmtStamp(n.created)}${n.updated !== n.created ? ` · sửa ${fmtStamp(n.updated)}` : ''}</span></div>
+        <div class="box note-body" style="--nc:${colorHex(n.color)}">
+          ${k === 'free' && n.title ? `<h2>${esc(n.title)}</h2>` : ''}
+          <p>${esc(n.note).replace(/\n/g, '<br>')}</p>
+          <span class="meta">${KIND[k].icon} ${KIND[k].name} · viết ngày ${fmtStamp(n.created)}${n.updated !== n.created ? ` · sửa ${fmtStamp(n.updated)}` : ''}</span>
+        </div>
         <div class="actions">
           <a class="btn" href="#/so-tay/${n.id}?sua=1">✏️ Sửa</a>
           <button id="note-share" class="btn">↗ Chia sẻ</button>
-          </div>
-          ${ttsControls('tts-note', 'Nghe Kinh Thánh & cảm nghĩ')}
-          <div class="actions">
-          <a class="btn" href="#/doc/${n.book}/${n.ch}?v=${n.verses[0]}">📖 Mở đoạn này</a>
+        </div>
+        ${ttsControls('tts-note', k === 'verse' ? 'Nghe Kinh Thánh & cảm nghĩ' : 'Nghe ghi chép')}
+        <div class="actions">
+          ${k === 'verse' ? `<a class="btn" href="#/doc/${n.book}/${n.ch}?v=${n.verses[0]}">📖 Mở đoạn này</a>` : ''}
+          ${k === 'sermon' ? `<a class="btn" href="#/bai/${encodeURIComponent(n.sermon)}">🎧 Mở bài giảng</a>` : ''}
           <button id="note-del" class="btn">🗑 Xoá</button>
         </div>`}`;
+  }
+
+  /** Note panel under a sermon: quick note with a colour, and the notes already written for it */
+  function sermonNotesPanel(s) {
+    const mine = getNotes().filter(n => noteKind(n) === 'sermon' && n.sermon === s.id);
+    setTimeout(() => {
+      const f = document.getElementById('sermon-note');
+      f && f.addEventListener('submit', e => {
+        e.preventDefault();
+        const text = f.note.value.trim();
+        if (!text) return f.note.focus();
+        if (!saveNote({ id: newNoteId(), kind: 'sermon', sermon: s.id, sermonTitle: s.title, note: text, color: f.color.value })) return alert('Không lưu được.');
+        const y = scrollY; render(); scrollTo(0, y);
+      });
+    });
+    return `<section class="section sermon-notes">
+      <div class="section-head"><h2>📝 Ghi chép sứ điệp</h2><a href="#/so-tay?loai=sermon">Sổ tay →</a></div>
+      <form id="sermon-note" class="form note-form">
+        <textarea name="note" rows="4" placeholder="Ghi lại ý chính, câu Kinh Thánh, điều Chúa nhắc bạn khi nghe…"></textarea>
+        <div class="note-form-row">${colorPicker('color', 'vang')}<button class="btn primary">💾 Lưu</button></div>
+      </form>
+      ${mine.length ? `<div class="list" style="margin-top:12px">${mine.map(noteCard).join('')}</div>` : ''}
+    </section>`;
   }
 
   function pageRead(code, ch, params) {
@@ -1542,6 +1637,8 @@
     if (!back) { try { localStorage.setItem(LASTREAD_KEY, JSON.stringify({ code, ch })); } catch { /* ignore */ } }
     const chapterNotes = getNotes().filter(n => n.book === code && n.ch === ch);
     const noted = new Set(chapterNotes.flatMap(n => n.verses));
+    const notedColor = {};                           // verse → colour of its (latest) note
+    chapterNotes.slice().reverse().forEach(n => n.verses.forEach(v => { notedColor[v] = colorHex(n.color); }));
 
     const updateBar = () => {
       const bar = document.getElementById('select-bar');
@@ -1557,7 +1654,7 @@
       const book = await loadBook(code);
       const verses = book && book.chapters[ch - 1];
       box.innerHTML = verses && verses.length
-        ? verses.map((v, k) => v ? `<p class="verse${noted.has(k + 1) ? ' noted' : ''}${jump === k + 1 ? ' jump' : ''}" data-v="${k + 1}"><sup>${k + 1}</sup>${esc(v)}${noted.has(k + 1) ? ' <span class="note-mark">📝</span>' : ''}</p>` : '').join('')
+        ? verses.map((v, k) => v ? `<p class="verse${noted.has(k + 1) ? ' noted' : ''}${jump === k + 1 ? ' jump' : ''}" data-v="${k + 1}"${noted.has(k + 1) ? ` style="--nc:${notedColor[k + 1]}"` : ''}><sup>${k + 1}</sup>${esc(v)}${noted.has(k + 1) ? ' <span class="note-mark">📝</span>' : ''}</p>` : '').join('')
         : `<div class="box"><p>Bản Kinh Thánh trong app đang được cập nhật. Bạn có thể đọc chương này trên bible.com (bản Truyền Thống 1925):</p>
             <a class="btn primary" href="${bibleLink(code, ch)}" target="_blank" rel="noopener">📖 Đọc ${esc(bookName(code))} ${ch}</a></div>`;
       // tap verses to select them, then write a reflection on the selection
@@ -1913,8 +2010,8 @@
     [/^\/thieu-nhi\/nguon-tranh$/, () => pageKidsCredits(), 'bible'],
     [/^\/thieu-nhi\/([\w-]+)$/, m => pageKidsStory(m[1]), 'bible'],
     [/^\/thieu-nhi\/([\w-]+)\/do-vui$/, m => pageKidsQuiz(m[1]), 'bible'],
-    [/^\/so-tay$/, (m, p) => pageNotebook(p), 'bible'],
-    [/^\/so-tay\/([\w-]+)$/, (m, p) => pageNote(m[1], p), 'bible'],
+    [/^\/so-tay$/, (m, p) => pageNotebook(p), ''],
+    [/^\/so-tay\/([\w-]+)$/, (m, p) => pageNote(m[1], p), ''],
     [/^\/them$/, () => pageAdd(), ''],
     [/^\/cai-dat$/, () => pageSettings(), ''],
   ];
