@@ -11,6 +11,25 @@
   },
   "videos": [
     {
+      "id": "yt-ZBQLPb6no_4",
+      "type": "su-diep",
+      "title": "Tháp canh Ê xe chiên đã truyền đạt (Exc 47;1-5)",
+      "date": "2026-12-20",
+      "video": "https://www.youtube.com/watch?v=ZBQLPb6no_4",
+      "source": "youtube",
+      "channel": "@minhphuongnguyen6368",
+      "publishedAt": "2026-12-26T02:39:33.000Z",
+      "raw": {
+        "title": "20261220 Tháp canh Ê xe chiên đã truyền đạt (Exc 47;1-5)",
+        "description": "Tháp canh Ê xe chiên đã truyền đạt (Exc 47;1-5)",
+        "at": "2026-12-26T02:39:33.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@minhphuongnguyen6368"
+      }
+    },
+    {
       "id": "yt-N0G5s8XTQ7E",
       "type": "giua-tuan",
       "title": "2 Sứ mệnh căn bản",
@@ -15443,5 +15462,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-21T02:02:17.175Z"
+  "updatedAt": "2026-12-26T02:59:32.068Z"
 }
