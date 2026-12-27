@@ -11,6 +11,26 @@
   },
   "videos": [
     {
+      "id": "yt-UkuU2Un3tqg",
+      "type": "su-diep",
+      "title": "Tổng kết của một năm",
+      "date": "2026-12-27",
+      "video": "https://www.youtube.com/watch?v=UkuU2Un3tqg",
+      "scripture": "Công vụ 27:24",
+      "source": "youtube",
+      "channel": "@minhphuongnguyen6368",
+      "publishedAt": "2026-12-27T10:19:12.000Z",
+      "raw": {
+        "title": "20261227 Tổng kết của một năm (Công 27;24)",
+        "description": "Tổng kết của một năm (Công 27;24)",
+        "at": "2026-12-27T10:19:12.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@minhphuongnguyen6368"
+      }
+    },
+    {
       "id": "yt--plSRootv6c",
       "type": "chua-nhat",
       "title": "Sứ mệnh tuyệt đối đầy dẫy Thánh Linh",
@@ -15507,5 +15527,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-27T10:06:48.054Z"
+  "updatedAt": "2026-12-27T17:07:51.131Z"
 }
