@@ -11,6 +11,51 @@
   },
   "videos": [
     {
+      "id": "yt--plSRootv6c",
+      "type": "chua-nhat",
+      "title": "Sứ mệnh tuyệt đối đầy dẫy Thánh Linh",
+      "service": "Lễ 1",
+      "date": "2026-12-27",
+      "video": "https://www.youtube.com/watch?v=-plSRootv6c",
+      "scripture": "Công vụ 2:1-4",
+      "topics": [
+        "Thánh Linh"
+      ],
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-27T09:15:52.000Z",
+      "raw": {
+        "title": "20261227 [Lễ 1] Sứ mệnh tuyệt đối đầy dẫy Thánh Linh (Công 2;1-4)",
+        "description": "Sứ mệnh tuyệt đối đầy dẫy Thánh Linh (Công 2;1-4)",
+        "at": "2026-12-27T09:15:52.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
+      "id": "yt-3ZZMBQDcxuM",
+      "type": "chua-nhat",
+      "title": "Người được Đức Chúa Trời kêu gọi",
+      "service": "Lễ 2",
+      "date": "2026-12-27",
+      "video": "https://www.youtube.com/watch?v=3ZZMBQDcxuM",
+      "scripture": "Sáng thế ký 12:1-9",
+      "source": "youtube",
+      "channel": "@immanuelhanoi",
+      "publishedAt": "2026-12-27T09:01:28.000Z",
+      "raw": {
+        "title": "20261227 [Lễ 2] Người được Đức Chúa Trời kêu gọi (Sáng 12;1-9)",
+        "description": "Người được Đức Chúa Trời kêu gọi (Sáng 12;1-9)",
+        "at": "2026-12-27T09:01:28.000Z",
+        "atApprox": false,
+        "isShort": false,
+        "duration": "",
+        "channel": "@immanuelhanoi"
+      }
+    },
+    {
       "id": "yt-ZBQLPb6no_4",
       "type": "su-diep",
       "title": "Tháp canh Ê xe chiên đã truyền đạt (Exc 47;1-5)",
@@ -15462,5 +15507,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-26T02:59:32.068Z"
+  "updatedAt": "2026-12-27T10:06:48.054Z"
 }
